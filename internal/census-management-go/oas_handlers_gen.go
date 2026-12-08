@@ -34,6 +34,9 @@ func recordError(string, error) {}
 //
 // POST /api/v1/datasets
 func (s *Server) handleCreateDatasetRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/api/v1/datasets"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -99,8 +102,9 @@ func (s *Server) handleCreateDatasetRequest(args [0]string, argsEscaped bool, w 
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeRequest", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeRequest", err)
+		}
 		return
 	}
 	defer func() {
@@ -119,6 +123,7 @@ func (s *Server) handleCreateDatasetRequest(args [0]string, argsEscaped bool, w 
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -175,6 +180,9 @@ func (s *Server) handleCreateDatasetRequest(args [0]string, argsEscaped bool, w 
 //
 // POST /api/v1/destinations
 func (s *Server) handleCreateDestinationRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/api/v1/destinations"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -240,8 +248,9 @@ func (s *Server) handleCreateDestinationRequest(args [0]string, argsEscaped bool
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeRequest", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeRequest", err)
+		}
 		return
 	}
 	defer func() {
@@ -260,6 +269,7 @@ func (s *Server) handleCreateDestinationRequest(args [0]string, argsEscaped bool
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -316,6 +326,9 @@ func (s *Server) handleCreateDestinationRequest(args [0]string, argsEscaped bool
 //
 // POST /api/v1/sources
 func (s *Server) handleCreateSourceRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/api/v1/sources"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -381,8 +394,9 @@ func (s *Server) handleCreateSourceRequest(args [0]string, argsEscaped bool, w h
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeRequest", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeRequest", err)
+		}
 		return
 	}
 	defer func() {
@@ -401,6 +415,7 @@ func (s *Server) handleCreateSourceRequest(args [0]string, argsEscaped bool, w h
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -457,6 +472,9 @@ func (s *Server) handleCreateSourceRequest(args [0]string, argsEscaped bool, w h
 //
 // DELETE /api/v1/datasets/{dataset_id}
 func (s *Server) handleDeleteDatasetRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/api/v1/datasets/{dataset_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -520,8 +538,9 @@ func (s *Server) handleDeleteDatasetRequest(args [1]string, argsEscaped bool, w 
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeParams", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeParams", err)
+		}
 		return
 	}
 
@@ -542,7 +561,8 @@ func (s *Server) handleDeleteDatasetRequest(args [1]string, argsEscaped bool, w 
 					In:   "path",
 				}: params.DatasetID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -598,6 +618,9 @@ func (s *Server) handleDeleteDatasetRequest(args [1]string, argsEscaped bool, w 
 //
 // DELETE /api/v1/destinations/{destination_id}
 func (s *Server) handleDeleteDestinationRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/api/v1/destinations/{destination_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -661,8 +684,9 @@ func (s *Server) handleDeleteDestinationRequest(args [1]string, argsEscaped bool
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeParams", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeParams", err)
+		}
 		return
 	}
 
@@ -683,7 +707,8 @@ func (s *Server) handleDeleteDestinationRequest(args [1]string, argsEscaped bool
 					In:   "path",
 				}: params.DestinationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -739,6 +764,9 @@ func (s *Server) handleDeleteDestinationRequest(args [1]string, argsEscaped bool
 //
 // DELETE /api/v1/sources/{source_id}
 func (s *Server) handleDeleteSourceRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/api/v1/sources/{source_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -802,8 +830,9 @@ func (s *Server) handleDeleteSourceRequest(args [1]string, argsEscaped bool, w h
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeParams", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeParams", err)
+		}
 		return
 	}
 
@@ -824,7 +853,8 @@ func (s *Server) handleDeleteSourceRequest(args [1]string, argsEscaped bool, w h
 					In:   "path",
 				}: params.SourceID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -878,6 +908,9 @@ func (s *Server) handleDeleteSourceRequest(args [1]string, argsEscaped bool, w h
 //
 // GET /api/v1
 func (s *Server) handleGetApiV1Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/api/v1"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -948,6 +981,7 @@ func (s *Server) handleGetApiV1Request(args [0]string, argsEscaped bool, w http.
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -1004,6 +1038,9 @@ func (s *Server) handleGetApiV1Request(args [0]string, argsEscaped bool, w http.
 //
 // GET /api/v1/datasets/{dataset_id}
 func (s *Server) handleGetDatasetRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/api/v1/datasets/{dataset_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -1067,8 +1104,9 @@ func (s *Server) handleGetDatasetRequest(args [1]string, argsEscaped bool, w htt
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeParams", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeParams", err)
+		}
 		return
 	}
 
@@ -1089,7 +1127,8 @@ func (s *Server) handleGetDatasetRequest(args [1]string, argsEscaped bool, w htt
 					In:   "path",
 				}: params.DatasetID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1145,6 +1184,9 @@ func (s *Server) handleGetDatasetRequest(args [1]string, argsEscaped bool, w htt
 //
 // GET /api/v1/destinations/{destination_id}
 func (s *Server) handleGetDestinationRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/api/v1/destinations/{destination_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -1208,8 +1250,9 @@ func (s *Server) handleGetDestinationRequest(args [1]string, argsEscaped bool, w
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeParams", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeParams", err)
+		}
 		return
 	}
 
@@ -1230,7 +1273,8 @@ func (s *Server) handleGetDestinationRequest(args [1]string, argsEscaped bool, w
 					In:   "path",
 				}: params.DestinationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1286,6 +1330,9 @@ func (s *Server) handleGetDestinationRequest(args [1]string, argsEscaped bool, w
 //
 // GET /api/v1/sources/{source_id}
 func (s *Server) handleGetSourceRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/api/v1/sources/{source_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -1349,8 +1396,9 @@ func (s *Server) handleGetSourceRequest(args [1]string, argsEscaped bool, w http
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeParams", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeParams", err)
+		}
 		return
 	}
 
@@ -1371,7 +1419,8 @@ func (s *Server) handleGetSourceRequest(args [1]string, argsEscaped bool, w http
 					In:   "path",
 				}: params.SourceID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1427,6 +1476,9 @@ func (s *Server) handleGetSourceRequest(args [1]string, argsEscaped bool, w http
 //
 // PATCH /api/v1/datasets/{dataset_id}
 func (s *Server) handleUpdateDatasetRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/api/v1/datasets/{dataset_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -1490,8 +1542,9 @@ func (s *Server) handleUpdateDatasetRequest(args [1]string, argsEscaped bool, w 
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeParams", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeParams", err)
+		}
 		return
 	}
 
@@ -1502,8 +1555,9 @@ func (s *Server) handleUpdateDatasetRequest(args [1]string, argsEscaped bool, w 
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeRequest", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeRequest", err)
+		}
 		return
 	}
 	defer func() {
@@ -1527,7 +1581,8 @@ func (s *Server) handleUpdateDatasetRequest(args [1]string, argsEscaped bool, w 
 					In:   "path",
 				}: params.DatasetID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1583,6 +1638,9 @@ func (s *Server) handleUpdateDatasetRequest(args [1]string, argsEscaped bool, w 
 //
 // PATCH /api/v1/destinations/{destination_id}
 func (s *Server) handleUpdateDestinationRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/api/v1/destinations/{destination_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -1646,8 +1704,9 @@ func (s *Server) handleUpdateDestinationRequest(args [1]string, argsEscaped bool
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeParams", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeParams", err)
+		}
 		return
 	}
 
@@ -1658,8 +1717,9 @@ func (s *Server) handleUpdateDestinationRequest(args [1]string, argsEscaped bool
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeRequest", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeRequest", err)
+		}
 		return
 	}
 	defer func() {
@@ -1683,7 +1743,8 @@ func (s *Server) handleUpdateDestinationRequest(args [1]string, argsEscaped bool
 					In:   "path",
 				}: params.DestinationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1739,6 +1800,9 @@ func (s *Server) handleUpdateDestinationRequest(args [1]string, argsEscaped bool
 //
 // PATCH /api/v1/sources/{source_id}
 func (s *Server) handleUpdateSourceRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/api/v1/sources/{source_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -1802,8 +1866,9 @@ func (s *Server) handleUpdateSourceRequest(args [1]string, argsEscaped bool, w h
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeParams", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeParams", err)
+		}
 		return
 	}
 
@@ -1814,8 +1879,9 @@ func (s *Server) handleUpdateSourceRequest(args [1]string, argsEscaped bool, w h
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeRequest", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeRequest", err)
+		}
 		return
 	}
 	defer func() {
@@ -1839,7 +1905,8 @@ func (s *Server) handleUpdateSourceRequest(args [1]string, argsEscaped bool, w h
 					In:   "path",
 				}: params.SourceID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
