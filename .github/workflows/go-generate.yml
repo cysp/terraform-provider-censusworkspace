@@ -31,3 +31,4 @@ jobs:
             printf '%s\n' "$generated_status"
             exit 1
           fi
+      - run: go tool tfplugindocs validate --provider-name=terraform-provider-censusworkspace
