@@ -16,10 +16,8 @@ func NewBrazeDestinationModelFromResponse(ctx context.Context, response cm.Desti
 	path := path.Empty()
 
 	model := BrazeDestinationModel{
-		destinationModelBase: destinationModelBase{
-			ID:   types.StringValue(strconv.FormatInt(response.ID, 10)),
-			Name: types.StringValue(response.Name),
-		},
+		ID:   types.StringValue(strconv.FormatInt(response.ID, 10)),
+		Name: types.StringValue(response.Name),
 	}
 
 	if response.ConnectionDetails != nil {

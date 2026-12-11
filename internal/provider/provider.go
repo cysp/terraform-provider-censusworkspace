@@ -22,6 +22,17 @@ func Factory(version string, options ...Option) func() provider.Provider {
 	}
 }
 
+type Provider struct {
+	// version is set to the provider version on release, "dev" when the
+	// provider is built and ran locally, and "test" when running acceptance
+	// testing.
+	version string
+
+	baseURL         string
+	httpClient      *http.Client
+	workspaceAPIKey string
+}
+
 func New(version string, options ...Option) *Provider {
 	provider := Provider{
 		version: version,
@@ -32,17 +43,6 @@ func New(version string, options ...Option) *Provider {
 	}
 
 	return &provider
-}
-
-type Provider struct {
-	// version is set to the provider version on release, "dev" when the
-	// provider is built and ran locally, and "test" when running acceptance
-	// testing.
-	version string
-
-	baseURL         string
-	httpClient      *http.Client
-	workspaceAPIKey string
 }
 
 //nolint:revive

@@ -16,11 +16,9 @@ func NewBigQuerySourceModelFromResponse(ctx context.Context, response cm.SourceD
 	path := path.Empty()
 
 	model := BigQuerySourceModel{
-		sourceModelBase: sourceModelBase{
-			ID:    types.StringValue(strconv.FormatInt(response.ID, 10)),
-			Name:  types.StringValue(response.Name),
-			Label: types.StringPointerValue(response.Label.ValueStringPointer()),
-		},
+		ID:    types.StringValue(strconv.FormatInt(response.ID, 10)),
+		Name:  types.StringValue(response.Name),
+		Label: types.StringPointerValue(response.Label.ValueStringPointer()),
 	}
 
 	if syncEngine, syncEngineOk := response.SyncEngine.Get(); syncEngineOk {
