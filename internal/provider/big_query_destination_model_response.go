@@ -16,10 +16,8 @@ func NewBigQueryDestinationModelFromResponse(ctx context.Context, response cm.De
 	path := path.Empty()
 
 	model := BigQueryDestinationModel{
-		destinationModelBase: destinationModelBase{
-			ID:   types.StringValue(strconv.FormatInt(response.ID, 10)),
-			Name: types.StringValue(response.Name),
-		},
+		ID:   types.StringValue(strconv.FormatInt(response.ID, 10)),
+		Name: types.StringValue(response.Name),
 	}
 
 	if response.ConnectionDetails != nil {

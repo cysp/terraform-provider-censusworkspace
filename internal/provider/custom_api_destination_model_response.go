@@ -16,10 +16,8 @@ func NewCustomAPIDestinationModelFromResponse(ctx context.Context, response cm.D
 	path := path.Empty()
 
 	model := CustomAPIDestinationModel{
-		destinationModelBase: destinationModelBase{
-			ID:   types.StringValue(strconv.FormatInt(response.ID, 10)),
-			Name: types.StringValue(response.Name),
-		},
+		ID:   types.StringValue(strconv.FormatInt(response.ID, 10)),
+		Name: types.StringValue(response.Name),
 	}
 
 	if response.ConnectionDetails != nil {

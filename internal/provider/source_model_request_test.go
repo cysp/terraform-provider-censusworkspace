@@ -12,10 +12,11 @@ import (
 func TestSourceModelToCreateSourceDataSendsEmptyName(t *testing.T) {
 	t.Parallel()
 
-	model := SourceModel{}
-	model.Name = types.StringValue("")
-	model.Type = types.StringValue("big_query")
-	model.Credentials = jsontypes.NewNormalizedNull()
+	model := SourceModel{
+		Name:        types.StringValue(""),
+		Type:        types.StringValue("big_query"),
+		Credentials: jsontypes.NewNormalizedNull(),
+	}
 
 	body, diags := model.ToCreateSourceData(t.Context())
 	require.Empty(t, diags)
@@ -28,9 +29,10 @@ func TestSourceModelToCreateSourceDataSendsEmptyName(t *testing.T) {
 func TestSourceModelToUpdateSourceDataSendsEmptyName(t *testing.T) {
 	t.Parallel()
 
-	model := SourceModel{}
-	model.Name = types.StringValue("")
-	model.Credentials = jsontypes.NewNormalizedNull()
+	model := SourceModel{
+		Name:        types.StringValue(""),
+		Credentials: jsontypes.NewNormalizedNull(),
+	}
 
 	body, diags := model.ToUpdateSourceData(t.Context())
 	require.Empty(t, diags)
@@ -43,13 +45,14 @@ func TestSourceModelToUpdateSourceDataSendsEmptyName(t *testing.T) {
 func TestBigQuerySourceModelToCreateSourceDataSendsEmptyName(t *testing.T) {
 	t.Parallel()
 
-	model := BigQuerySourceModel{}
-	model.Name = types.StringValue("")
-	model.Credentials = NewTypedObject(BigQuerySourceCredentials{
-		ProjectID:         types.StringValue("project-id"),
-		Location:          types.StringValue("US"),
-		ServiceAccountKey: NewTypedObjectNull[BigQuerySourceCredentialsServiceAccountKey](),
-	})
+	model := BigQuerySourceModel{
+		Name: types.StringValue(""),
+		Credentials: NewTypedObject(BigQuerySourceCredentials{
+			ProjectID:         types.StringValue("project-id"),
+			Location:          types.StringValue("US"),
+			ServiceAccountKey: NewTypedObjectNull[BigQuerySourceCredentialsServiceAccountKey](),
+		}),
+	}
 
 	body, diags := model.ToCreateSourceData(t.Context())
 	require.Empty(t, diags)
@@ -62,13 +65,14 @@ func TestBigQuerySourceModelToCreateSourceDataSendsEmptyName(t *testing.T) {
 func TestBigQuerySourceModelToUpdateSourceDataSendsEmptyName(t *testing.T) {
 	t.Parallel()
 
-	model := BigQuerySourceModel{}
-	model.Name = types.StringValue("")
-	model.Credentials = NewTypedObject(BigQuerySourceCredentials{
-		ProjectID:         types.StringValue("project-id"),
-		Location:          types.StringValue("US"),
-		ServiceAccountKey: NewTypedObjectNull[BigQuerySourceCredentialsServiceAccountKey](),
-	})
+	model := BigQuerySourceModel{
+		Name: types.StringValue(""),
+		Credentials: NewTypedObject(BigQuerySourceCredentials{
+			ProjectID:         types.StringValue("project-id"),
+			Location:          types.StringValue("US"),
+			ServiceAccountKey: NewTypedObjectNull[BigQuerySourceCredentialsServiceAccountKey](),
+		}),
+	}
 
 	body, diags := model.ToUpdateSourceData(t.Context())
 	require.Empty(t, diags)
